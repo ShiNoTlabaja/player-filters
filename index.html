@@ -59,19 +59,33 @@
     <p>Evita bloqueos falsos en reproductores de video manteniendo los anuncios desactivados. Se actualiza solo automáticamente.</p>
     <a id="sub-btn" class="btn btn-primary" href="#">Agregar en 1 clic (uBlock / AdGuard / Brave)</a>
     <button id="copy-btn" type="button" class="btn btn-ghost">Copiar URL para importar manual</button>
-    <div class="hint">En uBlock Origin se abrirá una pestaña nueva: tocá <strong>Suscribirse / Aplicar cambios</strong>.</div>
+    <div class="hint" id="hint-text">En uBlock Origin se abrirá una pestaña nueva: tocá <strong>Suscribirse</strong> arriba a la derecha.</div>
   </div>
   <script>
     (function () {
       var listUrl = new URL('./filters.txt', window.location.href).href;
       var title = 'Embed Player Fixes';
       var subBtn = document.getElementById('sub-btn');
-      subBtn.href = 'abp:subscribe?location=' + encodeURIComponent(listUrl) + '&title=' + encodeURIComponent(title);
       var copyBtn = document.getElementById('copy-btn');
+      var hint = document.getElementById('hint-text');
+
+      subBtn.href = 'abp:subscribe?location=' + encodeURIComponent(listUrl) + '&title=' + encodeURIComponent(title);
+
+      function closeSoon() {
+        setTimeout(function () {
+          try { window.close(); } catch (e) {}
+          hint.textContent = 'Listo, ya podés cerrar esta pestaña ✓';
+        }, 450);
+      }
+
+      subBtn.addEventListener('click', function () {
+        closeSoon();
+      });
+
       copyBtn.addEventListener('click', function () {
         navigator.clipboard.writeText(listUrl).then(function () {
           copyBtn.textContent = 'URL copiada ✓';
-          setTimeout(function () { copyBtn.textContent = 'Copiar URL para importar manual'; }, 2200);
+          closeSoon();
         });
       });
     })();
