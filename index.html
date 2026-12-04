@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Embed Player Fixes</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: #0a0a0c;
+      color: #f5f5f7;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    }
+    .card {
+      width: 100%;
+      max-width: 400px;
+      background: #141419;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      padding: 26px 22px;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+    }
+    h1 { font-size: 1.15rem; font-weight: 700; margin-bottom: 8px; }
+    p { font-size: 0.88rem; color: #a1a1a6; line-height: 1.5; margin-bottom: 20px; }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: opacity 0.15s;
+      border: 1px solid transparent;
+    }
+    .btn:hover { opacity: 0.9; }
+    .btn-primary { background: #f5f5f7; color: #0a0a0c; margin-bottom: 10px; }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.06);
+      color: #f5f5f7;
+      border-color: rgba(255, 255, 255, 0.14);
+      font-weight: 600;
+      font-size: 0.82rem;
+    }
+    .hint { margin-top: 14px; font-size: 0.75rem; color: #6e6e74; line-height: 1.4; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Filtros de compatibilidad</h1>
+    <p>Evita bloqueos falsos en reproductores de video manteniendo los anuncios desactivados. Se actualiza solo automáticamente.</p>
+    <a id="sub-btn" class="btn btn-primary" href="#">Agregar en 1 clic (uBlock / AdGuard / Brave)</a>
+    <button id="copy-btn" type="button" class="btn btn-ghost">Copiar URL para importar manual</button>
+    <div class="hint">En uBlock Origin se abrirá una pestaña nueva: tocá <strong>Suscribirse / Aplicar cambios</strong>.</div>
+  </div>
+  <script>
+    (function () {
+      var listUrl = new URL('./filters.txt', window.location.href).href;
+      var title = 'Embed Player Fixes';
+      var subBtn = document.getElementById('sub-btn');
+      subBtn.href = 'abp:subscribe?location=' + encodeURIComponent(listUrl) + '&title=' + encodeURIComponent(title);
+      var copyBtn = document.getElementById('copy-btn');
+      copyBtn.addEventListener('click', function () {
+        navigator.clipboard.writeText(listUrl).then(function () {
+          copyBtn.textContent = 'URL copiada ✓';
+          setTimeout(function () { copyBtn.textContent = 'Copiar URL para importar manual'; }, 2200);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

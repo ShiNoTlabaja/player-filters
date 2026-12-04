@@ -1,0 +1,15 @@
+[Adblock Plus 2.0]
+! Title: Embed Player Fixes
+! Description: Compatibilidad anti-deteccion para reproductores embebidos
+! Expires: 6 hours
+! Version: 2026.12.03
+
+! UnLimPlay — pasar señuelos del detector manteniendo anuncios VAST bloqueados
+@@||unlimplay.com^$ghide
+@@||pagead2.googlesyndication.com/pagead/js/adsbygoogle.js$script,xhr,domain=unlimplay.com
+@@||securepubads.g.doubleclick.net/tag/js/gpt.js$script,xhr,domain=unlimplay.com
+||bashirian.biz^$domain=unlimplay.com
+||21wiz.com^$domain=unlimplay.com
+||servetraff.com^$domain=unlimplay.com
+||quickcore.fun^$domain=unlimplay.com
+||reichelcormier.bid^$domain=unlimplay.com
