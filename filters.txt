@@ -2,14 +2,27 @@
 ! Title: Embed Player Fixes
 ! Description: Compatibilidad anti-deteccion para reproductores embebidos
 ! Expires: 6 hours
-! Version: 2026.12.03
+! Version: 2026.12.06
 
-! UnLimPlay — pasar señuelos del detector manteniendo anuncios VAST bloqueados
-@@||unlimplay.com^$ghide
-@@||pagead2.googlesyndication.com/pagead/js/adsbygoogle.js$script,xhr,domain=unlimplay.com
-@@||securepubads.g.doubleclick.net/tag/js/gpt.js$script,xhr,domain=unlimplay.com
-||bashirian.biz^$domain=unlimplay.com
-||21wiz.com^$domain=unlimplay.com
-||servetraff.com^$domain=unlimplay.com
-||quickcore.fun^$domain=unlimplay.com
-||reichelcormier.bid^$domain=unlimplay.com
+! UnLimPlay — neutralizar detector en iframe (cualquier sitio padre) y bloquear anuncios VAST
+@@||unlimplay.com^$ghide,elemhide
+unlimplay.com#@#.adsbygoogle
+unlimplay.com#@#.adsbox
+unlimplay.com#@#.ad-banner
+unlimplay.com#@#.textads
+unlimplay.com#@#.banner-ads
+unlimplay.com#@#.pub_300x250
+unlimplay.com#@#.ad-placement
+unlimplay.com##+js(acis, Math.random, _aab=1)
+unlimplay.com##+js(acis, document.readyState, adsbygoogle adsbox)
+unlimplay.com##+js(no-fetch-if, googlesyndication.com)
+unlimplay.com##+js(no-fetch-if, doubleclick.net)
+||pagead2.googlesyndication.com/pagead/js/adsbygoogle.js$script,redirect=noop.js,domain=unlimplay.com|findex.lol|vercel.app|localhost|127.0.0.1,important
+||securepubads.g.doubleclick.net/tag/js/gpt.js$script,redirect=noop.js,domain=unlimplay.com|findex.lol|vercel.app|localhost|127.0.0.1,important
+@@||pagead2.googlesyndication.com/pagead/js/adsbygoogle.js$xhr,domain=unlimplay.com|findex.lol|vercel.app|localhost|127.0.0.1
+@@||securepubads.g.doubleclick.net/tag/js/gpt.js$xhr,domain=unlimplay.com|findex.lol|vercel.app|localhost|127.0.0.1
+||bashirian.biz^$important
+||21wiz.com^$important
+||servetraff.com^$important
+||quickcore.fun^$important
+||reichelcormier.bid^$important
