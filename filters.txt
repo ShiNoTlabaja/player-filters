@@ -2,7 +2,7 @@
 ! Title: Embed Player Fixes
 ! Description: Compatibilidad anti-deteccion para reproductores embebidos
 ! Expires: 6 hours
-! Version: 2026.12.06
+! Version: 2026.12.06.2
 
 ! UnLimPlay — neutralizar detector en iframe (cualquier sitio padre) y bloquear anuncios VAST
 @@||unlimplay.com^$ghide,elemhide
@@ -26,3 +26,6 @@ unlimplay.com##+js(no-fetch-if, doubleclick.net)
 ||servetraff.com^$important
 ||quickcore.fun^$important
 ||reichelcormier.bid^$important
+
+! Velarium — desactivar sonda de popup en iframe que dispara falso "Sandbox detected"
+velarium.cc##+js(aeld, lightflix:embed-popup-probe)
