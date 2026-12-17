@@ -1,8 +1,8 @@
-[Adblock Plus 2.0]
+﻿[Adblock Plus 2.0]
 ! Title: Embed Player Fixes
 ! Description: Compatibilidad anti-deteccion para reproductores embebidos
 ! Expires: 6 hours
-! Version: 2026.12.06.2
+! Version: 2026.12.17.1
 
 ! UnLimPlay — neutralizar detector en iframe (cualquier sitio padre) y bloquear anuncios VAST
 @@||unlimplay.com^$ghide,elemhide
@@ -29,3 +29,19 @@ unlimplay.com##+js(no-fetch-if, doubleclick.net)
 
 ! Velarium — desactivar sonda de popup en iframe que dispara falso "Sandbox detected"
 velarium.cc##+js(aeld, lightflix:embed-popup-probe)
+
+! EmbedHeaven — bloquear popunders/anti-DevTools y desactivar VAST interno sin recargar URL
+player.embedheaven.st##+js(set, __PV_ADS_OFF__, true)
+||granatenauset.com^$important
+||al5sm.com^$important
+||llvpn.com^$important
+||yamaexchange.com^$important
+||255md.com^$important
+||luugy.com^$important
+||usrpubtrck.com^$important
+
+! XPass — bloquear red de popunders externa
+||tagivi.com^$important
+||dtscout.com^$important
+||mrktmtrcs.net^$important
+||interlinecustomroofingllc.com^$important
